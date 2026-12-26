@@ -18,7 +18,7 @@ def print_all_nodes_recursive(head):
     if head is None:
         return
     print(head.data)
-    print_all_nodes(head.next_node)
+    print_all_nodes_recursive(head.next_node)
 
 
 def is_item_in_ll(head, item):
@@ -113,8 +113,16 @@ def is_tree_bst(root):
     A binary tree is a BST if for all nodes, the left subtree is less than the current node and the right subtree is greater than or equal to the current node.
     Hint pseudocode:
         1. If root is None, then it is an empty BST. Return True
-        2. Check if root follows the BST property where left is less than root and right is greater than or equal to root
-        3. Recursively check the left and right subtrees
+        2. Check that root is within the range of values allowed at this spot in the tree (at the top, anything is allowed)
+        3. Recursively check the left and right subtrees, narrowing the range: everything on the left must be less than
+           root, and everything on the right must be greater than or equal to root
+    Careful: only comparing each node to its own children is not enough. In the tree below, 9 is fine next to 4,
+    but it is in the left subtree of 8, so this is not a BST.
+            8
+           / \\
+          4   12
+           \\
+            9
     """
     return False
 
@@ -154,7 +162,7 @@ def bst_min(root):
 
 def bst_max(root):
     """
-    Given the root of a binary search tree, return the minimum value in the tree. Tree will not be empty.
+    Given the root of a binary search tree, return the maximum value in the tree. Tree will not be empty.
     Hint: Where would this item be?
     """
     return -1

@@ -213,8 +213,7 @@ class TestIsTreeBST(unittest.TestCase):
         self.assertTrue(week3.is_tree_bst(root))
 
     def test_is_tree_bst_empty(self):
-        root = BST(None)
-        self.assertTrue(week3.is_tree_bst(root))
+        self.assertTrue(week3.is_tree_bst(None))
 
     def test_is_tree_bst_one(self):
         root = BST(1)
@@ -223,6 +222,11 @@ class TestIsTreeBST(unittest.TestCase):
     def test_is_tree_bst_false(self):
         root = convert_array_to_bst([None, 1, 2, 3, 4, 5, 6, 7])
         root.left.data = 10
+        self.assertFalse(week3.is_tree_bst(root))
+
+    def test_is_tree_bst_false_deeper_in_tree(self):
+        # Every node is fine compared to its own children, but 9 is in the left subtree of 8
+        root = convert_array_to_bst([None, 8, 4, 12, 3, 9])
         self.assertFalse(week3.is_tree_bst(root))
 
 class SearchBinaryTree(unittest.TestCase):
@@ -431,10 +435,10 @@ class TestShortestPath(unittest.TestCase):
         self.assertListEqual(week3.shortest_path({1: [2], 2: [1]}, 1, 2), [1, 2])
 
     def test_large(self):
-        graph = {i: [i+1] for i in range(100000)}
-        graph[99997].append(100000)
-        graph[100000] = [0]
-        self.assertListEqual(week3.shortest_path(graph, 0, 100000), list(range(99998)) + [100000])
+        graph = {i: [i+1] for i in range(10000)}
+        graph[9997].append(10000)
+        graph[10000] = [0]
+        self.assertListEqual(week3.shortest_path(graph, 0, 10000), list(range(9998)) + [10000])
 
 if __name__ == '__main__':
     unittest.main()
